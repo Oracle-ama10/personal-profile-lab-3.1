@@ -1,0 +1,338 @@
+/* ProfileCard.css - พื้นฐาน นักศึกษาจะปรับปรุงเพิ่มเติม */
+.profile-card {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-family: 'Arial', sans-serif;
+  position: relative;
+  transition: all 0.5s ease; /* เพิ่ม transition เพื่อให้ Dark Mode เปลี่ยนแบบสมูท */
+  cursor: pointer; /* เพื่อรองรับ handleCardClick */
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  color: #667eea;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.profile-name {
+  margin: 10px 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.student-id {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 5px 15px;
+  border-radius: 20px;
+  display: inline-block;
+  font-size: 14px;
+}
+
+.profile-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.info-item {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.info-label {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-value {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.profile-section {
+  margin: 20px 0;
+}
+
+.profile-section h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hobbies-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hobby-item {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.hobby-item:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.skill-tag {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.skill-tag:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+}
+
+.contact-button {
+  width: 100%;
+  padding: 12px;
+  background: #fff;
+  color: #667eea;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.contact-button:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .profile-card {
+    margin: 10px;
+    padding: 20px;
+  }
+  
+  .profile-info {
+    grid-template-columns: 1fr;
+  }
+  
+  .skills {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* --- Challenge 1: Social Media Links Styles --- */
+.social-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.social-link {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.social-link:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* --- Challenge 2: Theme Toggle and Dark Mode Styles --- */
+.theme-toggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    z-index: 10;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Dark Mode Styles */
+.profile-card.dark-mode {
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+    color: #edf2f7; 
+}
+
+.profile-card.dark-mode .profile-avatar {
+    background: #4a5568;
+    color: #667eea;
+}
+
+.profile-card.dark-mode .info-item,
+.profile-card.dark-mode .hobby-item,
+.profile-card.dark-mode .skill-tag,
+.profile-card.dark-mode .social-link {
+    background: rgba(255, 255, 255, 0.1);
+}
+.profile-card.dark-mode .contact-button {
+    background: #667eea;
+    color: #fff;
+}
+.profile-card.dark-mode .contact-button:hover {
+    background: #5a67d8;
+}
+
+/* --- Challenge 2: Achievement Badges Styles --- */
+.achievements {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.achievement-badge {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.achievement-badge:hover {
+    transform: scale(1.05);
+}
+
+/* Badge Color Variants */
+.achievement-badge.gold {
+    background: #ffecb3;
+    color: #ff9800;
+}
+.achievement-badge.blue {
+    background: #bbdefb;
+    color: #2196f3;
+}
+.achievement-badge.green {
+    background: #c8e6c9;
+    color: #4caf50;
+}
+
+/* --- Challenge 3: Interactive Features Styles (View Counter, Favorite, Form) --- */
+.view-counter {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Highlight for Favorite Hobby */
+.hobby-item.favorite {
+    background: rgba(255, 240, 0, 0.8); /* สีเหลืองทอง */
+    color: #333;
+    font-weight: bold;
+    animation: pulseFavorite 0.5s infinite alternate;
+}
+.profile-card.dark-mode .hobby-item.favorite {
+    background: rgba(255, 250, 100, 0.9);
+    color: #1a202c;
+}
+
+/* Animation Keyframes */
+@keyframes pulseFavorite {
+    from {
+        box-shadow: 0 0 5px rgba(255, 240, 0, 0.5);
+    }
+    to {
+        box-shadow: 0 0 15px rgba(255, 240, 0, 0.9);
+    }
+}
+
+/* Contact Form */
+.contact-form-container {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-top: 20px;
+}
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.1);
+    color: white;
+    font-family: inherit;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+.contact-button.submit-form {
+    background: #4caf50;
+    color: white;
+    margin-bottom: 10px;
+}
+.contact-button.close-form {
+    background: #f44336;
+    color: white;
+}
